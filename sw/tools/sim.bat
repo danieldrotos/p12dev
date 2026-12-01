@@ -22,4 +22,5 @@ start "cmd2" "%TERM_EXE%" /W=cmd2 /T=1 telnet://localhost:6666
 
 set arg1=%1
 
+cls
 ucsim_p1516 -t2 -Z6666 -S uart=0,port=5555 -I if=rom[0xffff] -g -e "uart0_check_often=1" sw/pmon/pmon %arg1%
