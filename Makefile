@@ -139,3 +139,7 @@ clean:
 	$(MAKE) -C docs clean
 	$(RM) $(clean_files)
 	$(RM) vivado*.jou vivado*.log
+
+os:
+	echo $(OS)
+	./sw/tools/sim.bat

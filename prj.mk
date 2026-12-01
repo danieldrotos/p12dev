@@ -1,2 +1,2 @@
-PRG		= sw/progs2/counter3
+PRG		= sadigli
 INSTS		= 25000
