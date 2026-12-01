@@ -1,3 +1,5 @@
+[Dokumentáció](http://danieldrotos.github.io/p12dev/index.html?lang=hu)
+
 # A fejlesztőrendszer használata
 
 A szövegfájlok szerkesztésére tetszőleges szövegszerkesztőt
