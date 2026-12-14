@@ -142,7 +142,7 @@ tu_fgets::
 
 	ld	r0,le_need_start ; call start if needed
 	sz	r0
-	Z call	le_start
+	NZ call	le_start
 	
 	call	input_avail	; if there is no char
 	NC jmp	ler_ret		; return with false
