@@ -5,6 +5,7 @@
 	;; F.C,R4=              htoi        (R0:str)
 	;; F.C,R4:addr,R5:idx=  str_chr     (R0:str, R1:chr)
 	;; F.C=                 str_eq      (R0:str1, R1:str2)
+	;; F.C=                 estr_eq     (R0:str1) ; embedded:str2
 	;; F.C=                 str_ieq     (R0:str1, R1:str2)
 	;; R4=                  str_len     (R0:str)
 	;; R4=                  str_size    (R0:str)
