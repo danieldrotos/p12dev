@@ -14,6 +14,7 @@
 	;; F.C=                 str_packed  (R0:str)
 	;;                      str_unpack  (R0:instr, R1:outstr)
 	;;                      str_pack    (R0:instr, R1:outstr)
+	;; F.C,R4:token         str_tok     (R0:str/NULL, R1:delims)
 	;; 
 	
 
@@ -350,6 +351,119 @@ str_unpack::
 	;;      R1 output string
 str_pack::
 	jmp	_pm_strpack
+	.ends
+
+	
+;;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	.seg	_lib_segment_str_tok
+	;; In : R0 input string (or NULL)
+	;;      R1 delimiter string
+	;; Out: R4 token string
+	;;      C  true if token avail
+str_tok::
+	push	lr
+	push	r2
+	push	r3
+	call	str_packed	; can not work on packed strign
+	C jmp	ret_false
+
+	sz	r0		; if first call, setup start pointer
+	NZ st	r0,saved_ptr
+	ld	r2,saved_ptr	; if EOS reached in prev runs
+	sz	r2		; then no more tokens
+	Z jmp	ret_false
+
+	st	r1,delims
+	call	skip_delims	; forward to first non-delim
+	ld	r2,saved_ptr	; chack what skip found
+	ld	r2,r2		; pick *saved_ptr
+	sz	r2		; if EOS, then
+	Z mvzl	r2,0		; clear saved_ptr
+	Z st	r2,saved_ptr
+	Z jmp	ret_false	; and return false
+
+	ld	r2,saved_ptr	; now we have the start
+	st	r2,token_start	; of the token
+
+	call	search_delim	; search for delimiter (end of token)
+	ld	r2,saved_ptr	; check what the search found
+	ld	r2,r2		; if (*saved_ptr == 0)
+	sz	r2		; then EOS is reached
+	
+	Z mvzl	r2,saved_ptr	; so clear saved_ptr
+	Z st	r2,saved_ptr	; and return token found
+	Z jmp	ret_true
+	
+	mvzl	r2,0		; if no EOS
+	ld	r3,saved_ptr	; then *saved_ptr= 0 (create end of token)
+	st	r2,r3
+	inc	r3		; saved_ptr++ for next search
+	st	r3,saved_ptr	; and return token found
+ret_true:
+	ld	r4,token_start
+	sec
+	jmp	ret
+ret_false:
+	mvzl	r4,0
+	clc
+ret:
+	pop	r3
+	pop	r2
+	pop	pc
+
+delims:		.ds	1
+saved_ptr:	.dd	0
+token_start:	.dd	0
+
+skip_delim:			; forward saved_ptr
+	push	lr		; skipping all delim chars
+	push	r0		; stop at first non-delim char (or EOS)
+	push	r1
+	push	r5		; str_chr modifies r5
+	ld	r2,saved_ptr
+skip_cycle:	
+	ld	r1,r2		; r1= *saved_ptr
+	sz	r1		; exit on EOS
+	Z jmp	delims_skipped
+	ld	r0,delims	; search in delims
+	call	str_chr
+	NC jmp	delims_skipped	; not found -> search is over
+
+	inc	r2		; saved_ptr++
+	st	r2,saved_ptr
+	jmp	skip_cycle
+	
+delims_skipped:	
+	pop	r5
+	pop	r1
+	pop	r0
+	pop	pc
+	
+search_delim:			; forward saved_ptr
+	push	lr		; skipping all non-delim chars
+	push	r0		; stop at first delim char (or EOS)
+	push	r1
+	push	r5		; str_chr modifies r5
+	ld	r2,saved_ptr
+skip_cycle2:	
+	ld	r1,r2		; r1= *saved_ptr
+	sz	r1		; exit on EOS
+	Z jmp	delim_found
+	ld	r0,delims	; search in delims
+	call	str_chr
+	C jmp	delim_found	; found -> search is over
+
+	inc	r2		; saved_ptr++
+	st	r2,saved_ptr
+	jmp	skip_cycle2
+	
+delim_found:	
+	pop	r5
+	pop	r1
+	pop	r0
+	pop	pc
+	
 	.ends
 
 	
