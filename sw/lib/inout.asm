@@ -113,11 +113,12 @@ le_setbuf::
 	;; IN: -
 	;; OUT: -
 le_start::
-	push	lr
+	;push	lr
 	push	r1
 	push	r2
 	mvzl	r2,0		; set cursor post to 0
 	st	r2,le_cursor_pos
+	st	r2,le_need_start ; clear need_start flag
 	ld	r1,le_buf_addr	; buf[0]= 0
 	sz	r1
 	NZ st	r2,r1
@@ -125,8 +126,8 @@ le_start::
 	st	r2,r1
 	pop	r2
 	pop	r1
-	pop	pc
-;	ret
+	;pop	pc
+	ret
 
 	;; IN: -
 	;; OUT: F.C: 1=done (Enter pressed)
@@ -138,6 +139,10 @@ tu_fgets::
 	push	r2
 	push	r3
 	push	r4
+
+	ld	r0,le_need_start ; call start if needed
+	sz	r0
+	Z call	le_start
 	
 	call	input_avail	; if there is no char
 	NC jmp	ler_ret		; return with false
@@ -200,6 +205,8 @@ ler_false:
 	clc
 	jmp	ler_ret
 ler_true:
+	mvzl	r0,1		; set need_start flag
+	st	r0,le_need_start
 	sec
 	jmp	ler_ret
 ler_ret:
@@ -212,12 +219,14 @@ ler_ret:
 ;	ret
 
 le_buf_len:
-	db	0
+	dd	0
 le_buf_addr:
-	db	0
+	dd	0
 le_cursor_pos:
-	db	0
+	dd	0
+le_need_start:
+	dd	0
 le_ptr:
-	db	0
+	dd	0
 	.ends
 	
