@@ -1531,7 +1531,7 @@ estreq:
 	call	str_cmp_eq
 	pop	r3
 	mov	lr,r1
-	inc	lr
+	plus	lr,1
 	pop	r1
 	ret
 
