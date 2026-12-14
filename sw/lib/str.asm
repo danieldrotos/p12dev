@@ -357,7 +357,7 @@ str_pack::
 ;;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 	.seg	_lib_segment_str_tok
-	;; In : R0 input string (or NULL)
+	;; In : R0 input string (or NULL), can not be packed
 	;;      R1 delimiter string
 	;; Out: R4 token string
 	;;      C  true if token avail
@@ -365,7 +365,7 @@ str_tok::
 	push	lr
 	push	r2
 	push	r3
-	call	str_packed	; can not work on packed strign
+	call	str_packed	; can not work on packed string
 	C jmp	ret_false
 
 	sz	r0		; if first call, setup start pointer
