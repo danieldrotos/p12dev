@@ -129,6 +129,18 @@ str_eq::
 
 ;;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+	.seg	_lib_segment_estr_eq
+estr_eq::
+	clc
+	sz	r0
+	Z ret
+	jmp	_pm_estreq
+
+	.ends
+
+	
+;;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
 	.seg	_lib_segment_str_ieq
 str_ieq::
 	clc			; return false if

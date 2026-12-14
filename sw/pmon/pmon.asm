@@ -49,6 +49,7 @@ _f016:	jmp	ascii2seg
 _f017:	jmp	strunpack
 _f018:	jmp	strpack
 _f019:	jmp	strlen
+_f01a:	jmp	estreq
 	
 	
 enter_by_uart:
@@ -1520,6 +1521,19 @@ streq:
 	pop	r1
 	pop	pc
 ;	ret
+
+
+estreq:
+	push	r1
+	push	r3
+	mov	r1,lr
+	mvzl	r3,1
+	call	str_cmp_eq
+	pop	r3
+	mov	lr,r1
+	inc	lr
+	pop	r1
+	ret
 
 	
 	;; Compare strings case insensitive way
