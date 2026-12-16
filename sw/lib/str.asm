@@ -384,7 +384,7 @@ skip_org_check:
 	NZ jmp	not_eos
 	mvzl	r2,0		; clear saved_ptr
 	st	r2,saved_ptr
-	jmp	ret_true	; and return found token
+	jmp	ret_false	; and return false
 not_eos:	
 	ld	r2,saved_ptr	; now we have the start
 	st	r2,token_start	; of the token
