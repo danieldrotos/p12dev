@@ -1142,6 +1142,14 @@ cmd_v:
 	pop	pc
 	
 
+;;; quit
+cmd_q:
+	push	lr
+	mvzl	r0,'s'
+	st	r0,SIMIF
+	pop	pc
+
+	
 ;;; GENERAL UTILITIES
 ;;; ==================================================================
 
@@ -2703,6 +2711,8 @@ commands:
 	db	"ver"
 	dd	cmd_v
 	db	"v"
+	dd	cmd_q
+	db	"quit"
 	dd	0
 	dd	0
 
@@ -2717,6 +2727,7 @@ helps:	db	"m[em] addr [val]  Get/set memory\n"
 	db	"pc [val]          Get/set R15\n"
 	db	"f [val]           Get/set flags\n"
 	db	"v[er]             Print pmon and cpu version\n"
+	db	"quit              Stop uCsim\n"
 	db	"h[elp],?          Help\n"
 	dd	0
 
