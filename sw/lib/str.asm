@@ -328,8 +328,8 @@ sp_true:
 sp_false:	
 	clc
 sp_ret:	
-	pop	r3
 	pop	r2
+	pop	r1
 	ret
 	.ends
 
@@ -365,9 +365,11 @@ str_tok::
 	push	lr
 	push	r2
 	push	r3
+	sz	r0
+	Z jmp	skip_org_check
 	call	str_packed	; can not work on packed string
 	C jmp	ret_false
-
+skip_org_check:	
 	sz	r0		; if first call, setup start pointer
 	NZ st	r0,saved_ptr
 	ld	r2,saved_ptr	; if EOS reached in prev runs
@@ -376,13 +378,14 @@ str_tok::
 
 	st	r1,delims
 	call	skip_delims	; forward to first non-delim
-	ld	r2,saved_ptr	; chack what skip found
+	ld	r2,saved_ptr	; check what skip found
 	ld	r2,r2		; pick *saved_ptr
 	sz	r2		; if EOS, then
-	Z mvzl	r2,0		; clear saved_ptr
-	Z st	r2,saved_ptr
-	Z jmp	ret_false	; and return false
-
+	NZ jmp	not_eos
+	mvzl	r2,0		; clear saved_ptr
+	st	r2,saved_ptr
+	jmp	ret_true	; and return found token
+not_eos:	
 	ld	r2,saved_ptr	; now we have the start
 	st	r2,token_start	; of the token
 
@@ -416,7 +419,7 @@ delims:		.ds	1
 saved_ptr:	.dd	0
 token_start:	.dd	0
 
-skip_delim:			; forward saved_ptr
+skip_delims:			; forward saved_ptr
 	push	lr		; skipping all delim chars
 	push	r0		; stop at first non-delim char (or EOS)
 	push	r1

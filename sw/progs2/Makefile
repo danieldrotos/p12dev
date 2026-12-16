@@ -31,7 +31,8 @@ all: pmonitor lib \
 	shootgame.asc shootgame.cdb \
 	genseg.asc genseg.cdb \
 	tutest.asc tutest.cdb \
-	blinktwo.asc blinktwo.cdb
+	blinktwo.asc blinktwo.cdb \
+	strtok.asc
 
 
 pmonitor:
