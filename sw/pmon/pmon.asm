@@ -1145,6 +1145,8 @@ cmd_v:
 ;;; quit
 cmd_q:
 	push	lr
+	mvzl	r0,'@'
+	st	r0,SIMIF
 	mvzl	r0,'s'
 	st	r0,SIMIF
 	pop	pc
