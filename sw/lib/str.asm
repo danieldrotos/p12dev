@@ -394,7 +394,7 @@ not_eos:
 	ld	r2,r2		; if (*saved_ptr == 0)
 	sz	r2		; then EOS is reached
 	
-	Z mvzl	r2,saved_ptr	; so clear saved_ptr
+	Z mvzl	r2,0		; so clear saved_ptr
 	Z st	r2,saved_ptr	; and return token found
 	Z jmp	ret_true
 	

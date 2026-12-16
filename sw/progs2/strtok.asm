@@ -4,7 +4,15 @@
 
 	mvzl	sp,stack
 
+	mvzl	r0,s0
+	call	proc_str
 	mvzl	r0,s1
+	call	proc_str
+	mvzl	r0,s2
+	call	proc_str
+	mvzl	r0,s3
+	call	proc_str
+	mvzl	r0,s4
 	call	proc_str
 	call	exit
 	
@@ -30,6 +38,7 @@ proc_end:
 	pop	pc
 
 delim:	.db	" \t\n\r"
+s0:	.db	"a"
 s1:	.db	"tok0 tok1 tok2"
 s2:	.db	"  ttt   aaa  bb"
 s3:	.db	"00   11   2222  "
