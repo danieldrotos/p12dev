@@ -14,7 +14,24 @@
 	call	proc_str
 	mvzl	r0,s4
 	call	proc_str
-	call	exit
+
+	mvzl	r0,buf
+	mvzl	r1,50
+	call	le_init
+
+main:
+	call	le_read
+	NC jmp	main
+	ces	eprints
+	.db	"\n"
+	mvzl	r0,buf
+	call	proc_str
+	mvzl	r0,buf
+	ces	estr_eq
+	.db	"quit"
+	C call	exit
+	jmp	main
+
 	
 proc_str:
 	push	lr
@@ -43,6 +60,8 @@ s1:	.db	"tok0 tok1 tok2"
 s2:	.db	"  ttt   aaa  bb"
 s3:	.db	"00   11   2222  "
 s4:	.db	"  a0  b1  c2  d3  "
+
+buf:	.ds	50
 	
 	.ds	100
 stack:	.ds	1
