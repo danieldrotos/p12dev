@@ -107,7 +107,20 @@ cold_start:
 	st	r0,regf		; FALGS= 0
 	mvzl	r0,0xf7ff	; R13= 0xf7ff
 	st	r0,reg13
-	jmp	common_start	
+	mvzl	r0,'_'		; detect simif
+	st	r0,SIMIF
+	ld	r0,SIMIF
+	cmp	r0,'!'		; if running on uCsim
+	ld	r0,1		; check content of address 1
+	and	r0,0
+	ld	r1,code_sp_set
+	cmp	r0,r1
+	EQ mvzl	r0,1
+	NE mvzl	r0,0
+	st	r0,auto_start
+	jmp	common_start
+code_sp_set:
+	mvzl	sp,0
 common_start:
 	;; Setup STACK, flags
 	mvzl	sp,stack_end
@@ -150,7 +163,13 @@ tr_is_off:
 	getbz	r3,r0,0
 	mvzl	r0,msg_start
 	call	printf
-skip_welcome:	
+skip_welcome:
+	;; check if auto_start needed
+	ld	r0,auto_start
+	sz	r0
+	z jmp	no_auto_start
+	jmp	1
+no_auto_start:	
 	;; Print addr if called from
 	ld	r0,called
 	sz	r0
@@ -2637,6 +2656,7 @@ at_eol:		ds	1		; bool, true if EOL arrived
 words:		ds	5		; Tokens of line
 echo:		ds	1		; bool, do echo or not
 called:		dd	0		; bool, entered by CALLIN
+auto_start:	dd	0		; bool, auto start app at 1
 nuof_reg:	dd	0		; nr of reg for Rx command
 	
 reg0:		dd	0
