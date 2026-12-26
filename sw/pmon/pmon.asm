@@ -168,6 +168,8 @@ skip_welcome:
 	ld	r0,auto_start
 	sz	r0
 	z jmp	no_auto_start
+	mvzl	r0,0
+	st	r0,auto_start
 	jmp	1
 no_auto_start:	
 	;; Print addr if called from
