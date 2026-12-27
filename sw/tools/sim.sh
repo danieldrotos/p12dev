@@ -29,7 +29,7 @@ done
 echo P=$P
 PMON=${P}/sw/pmon
 
-GOPT="-g"
+GOPT=",go"
 if [ "$1" = "-n" ]; then
     shift
     GOPT=""
@@ -40,4 +40,4 @@ tt "cmd1" 6666 &
 tt "cmd2" 6666 &
 
 I="-I if=rom[0xffff]"
-$SIM -t2 -Z6666 -S uart=0,port=5555 $I $GOPT -e "uart0_check_often=1" ${PMON}/pmon $1 $2
+$SIM -t2 -Z6666 -S uart=0,port=5555$GOPT $I -e "uart0_check_often=1" ${PMON}/pmon $1 $2
